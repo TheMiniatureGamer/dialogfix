@@ -50,24 +50,24 @@ https://github.com/user-attachments/assets/ebf81bb0-6929-473b-bf3b-2d01cffac8cd
 </tr>
 </table>
 
-### Demo 2 (Polish — archival excerpt): *Trędowata* (1936), `00:51:04–00:51:34`
-Settings: `Background Volume: 10%` · `Target Loudness: -14.7 LUFS` · `Multi-Notch De-Hum: ON` · `De-Click (AR-24 Safe): ON` · `Vocal De-Noise: AI DPDFNet-HR (12 dB - Natural)` · `Background Clean: Hybrid Clean 2 (STFT)`  
-> *Short archival optical-soundtrack excerpt under right of quotation / prawo cytatu (art. 29).*
+### Demo 2 (Polish — classic TV series excerpt): *Wojna domowa* (1966), Ep. 14 (*Nowy nabytek*), `00:01:44–00:02:04`
+Settings: `Background Volume: 6%` · `Target Loudness: -14.7 LUFS` · `Vocal De-Noise: AI DPDFNet-HR (18 dB - Strong)` · `Background Clean: Hybrid Clean 1 (FFmpeg)`  
+> *Short archival excerpt quoted solely for audio-restoration demonstration under right of quotation / prawo cytatu (art. 29).*
 
 <table>
 <tr>
-<th>🔴 Before (Original 1936)</th>
+<th>🔴 Before (Original 1966)</th>
 <th>🟢 After (DialogFix)</th>
 </tr>
 <tr>
 <td>
 
-https://github.com/user-attachments/assets/79cfe4c6-3e59-4352-b699-1a12f61a3f88
+https://github.com/user-attachments/assets/9fb9af2e-d6eb-47dc-84d9-6f1b6d34878b
 
 </td>
 <td>
 
-https://github.com/user-attachments/assets/7477b020-dd28-495a-8562-f59f752c6415
+https://github.com/user-attachments/assets/f0a1275d-0edf-420d-a6a9-6cfc49556f74
 
 </td>
 </tr>
