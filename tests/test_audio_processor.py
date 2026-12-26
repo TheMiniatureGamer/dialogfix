@@ -61,6 +61,24 @@ def test_get_media_duration_without_ffprobe_returns_zero(tmp_path):
     assert p.get_media_duration(tmp_path / "x.mp4") == 0.0
 
 
+def test_get_media_duration_falls_back_to_ffmpeg_when_ffprobe_missing(monkeypatch, tmp_path):
+    import core.audio_processor as ap_mod
+
+    p = AudioProcessor(ffmpeg_bin="ffmpeg", ffprobe_bin=None)
+    p.ffprobe_bin = None
+
+    def _fake_run(cmd, **_kw):
+        assert cmd[0] == "ffmpeg"
+        return types.SimpleNamespace(
+            returncode=1,
+            stdout="",
+            stderr="  Duration: 01:23:45.67, start: 0.000000, bitrate: 1200 kb/s\n",
+        )
+
+    monkeypatch.setattr(ap_mod.subprocess, "run", _fake_run)
+    assert p.get_media_duration(tmp_path / "movie.mp4") == pytest.approx(5025.67)
+
+
 # ---------------- De-hum DSP ----------------
 
 def _fft_amplitude(signal: np.ndarray, sr: int, freq: float) -> float:

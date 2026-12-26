@@ -82,21 +82,50 @@ class AudioProcessor:
             logger.info(f"Using FFprobe: {self.ffprobe_bin}")
 
     def get_media_duration(self, media_path: Path) -> float:
-        """Returns media duration in seconds via ffprobe."""
-        if not self.ffprobe_bin:
-            return 0.0
-        try:
-            cmd = [
-                self.ffprobe_bin, "-v", "error",
-                "-show_entries", "format=duration",
-                "-of", "default=noprint_wrappers=1:nokey=1",
-                str(media_path)
-            ]
-            res = subprocess.run(cmd, capture_output=True, text=True, check=True)
-            return float(res.stdout.strip())
-        except Exception as e:
-            logger.warning(f"Failed to get duration for {media_path}: {e}")
-            return 0.0
+        """Returns media duration in seconds via ffprobe, with ffmpeg fallback."""
+        no_window = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        if self.ffprobe_bin:
+            try:
+                cmd = [
+                    self.ffprobe_bin, "-v", "error",
+                    "-show_entries", "format=duration",
+                    "-of", "default=noprint_wrappers=1:nokey=1",
+                    str(media_path),
+                ]
+                res = subprocess.run(
+                    cmd,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    check=True,
+                    creationflags=no_window,
+                )
+                dur = float(res.stdout.strip())
+                if dur > 0:
+                    return dur
+            except Exception as e:
+                logger.warning(f"Failed to get duration via ffprobe for {media_path}: {e}")
+
+        if self.ffmpeg_bin:
+            try:
+                cmd = [self.ffmpeg_bin, "-hide_banner", "-i", str(media_path)]
+                res = subprocess.run(
+                    cmd,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    errors="replace",
+                    check=False,
+                    creationflags=no_window,
+                )
+                m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", res.stderr or "")
+                if m:
+                    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+            except Exception as e:
+                logger.warning(f"Failed to get duration via ffmpeg for {media_path}: {e}")
+
+        return 0.0
 
     def extract_thumbnail_frame(self, video_path: Path, timestamp: float, output_image: Path, width: int = 320) -> Path:
         """Extracts a single frame thumbnail at timestamp."""
