@@ -39,12 +39,12 @@ Settings: `Background Volume: 15%` · `Target Loudness: -14.7 LUFS` · `Multi-No
 <tr>
 <td>
 
-*Video slot: upload `demo_notld_before.mp4` on GitHub*
+https://github.com/user-attachments/assets/ebf81bb0-6929-473b-bf3b-2d01cffac8cd
 
 </td>
 <td>
 
-*Video slot: upload `demo_notld_after.mp4` on GitHub*
+https://github.com/user-attachments/assets/22ddf64e-134d-41ad-bcb7-9cceec92ba97
 
 </td>
 </tr>
@@ -62,12 +62,12 @@ Settings: `Background Volume: 10%` · `Target Loudness: -14.7 LUFS` · `Multi-No
 <tr>
 <td>
 
-*Video slot: upload `demo_tredowata_before.mp4` on GitHub*
+https://github.com/user-attachments/assets/7477b020-dd28-495a-8562-f59f752c6415
 
 </td>
 <td>
 
-*Video slot: upload `demo_tredowata_after.mp4` on GitHub*
+https://github.com/user-attachments/assets/79cfe4c6-3e59-4352-b699-1a12f61a3f88
 
 </td>
 </tr>

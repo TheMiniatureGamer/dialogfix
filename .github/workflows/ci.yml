@@ -37,5 +37,17 @@ jobs:
       - name: Lint (ruff)
         run: ruff check .
 
+      - name: Configure Tcl/Tk paths (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $pyBase = python -c "import sys; print(sys.base_prefix)"
+          if (Test-Path "$pyBase\tcl\tcl8.6") {
+            "TCL_LIBRARY=$pyBase\tcl\tcl8.6" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          }
+          if (Test-Path "$pyBase\tcl\tk8.6") {
+            "TK_LIBRARY=$pyBase\tcl\tk8.6" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          }
+
       - name: Run tests
         run: pytest tests/ -v
