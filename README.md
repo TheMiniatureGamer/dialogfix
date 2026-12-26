@@ -6,7 +6,7 @@
 [![Python: 3.10+](https://img.shields.io/badge/Python-3.10+-brightgreen.svg)](https://www.python.org/)
 [![Acceleration: DirectML & CUDA](https://img.shields.io/badge/Acceleration-DirectML%20%7C%20CUDA-orange.svg)](https://onnxruntime.ai/)
 
-![DialogFix GUI](docs/screenshot.jpg)
+![DialogFix GUI](docs/screenshot.png)
 
 ---
 
@@ -39,12 +39,12 @@ Settings: `Background Volume: 15%` · `Target Loudness: -14.7 LUFS` · `Multi-No
 <tr>
 <td>
 
-https://github.com/user-attachments/assets/ebf81bb0-6929-473b-bf3b-2d01cffac8cd
+https://github.com/user-attachments/assets/22ddf64e-134d-41ad-bcb7-9cceec92ba97
 
 </td>
 <td>
 
-https://github.com/user-attachments/assets/22ddf64e-134d-41ad-bcb7-9cceec92ba97
+https://github.com/user-attachments/assets/ebf81bb0-6929-473b-bf3b-2d01cffac8cd
 
 </td>
 </tr>
@@ -62,12 +62,12 @@ Settings: `Background Volume: 10%` · `Target Loudness: -14.7 LUFS` · `Multi-No
 <tr>
 <td>
 
-https://github.com/user-attachments/assets/7477b020-dd28-495a-8562-f59f752c6415
+https://github.com/user-attachments/assets/79cfe4c6-3e59-4352-b699-1a12f61a3f88
 
 </td>
 <td>
 
-https://github.com/user-attachments/assets/79cfe4c6-3e59-4352-b699-1a12f61a3f88
+https://github.com/user-attachments/assets/7477b020-dd28-495a-8562-f59f752c6415
 
 </td>
 </tr>
