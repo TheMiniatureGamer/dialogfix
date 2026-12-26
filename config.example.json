@@ -1,0 +1,22 @@
+{
+  "window_geometry": null,
+  "float_geometry": null,
+  "input_path": null,
+  "input_files": [],
+  "bg_vol": 0.15,
+  "lufs": -14.7,
+  "compressor": "-25:4:0.2:500:8",
+  "keep_original": true,
+  "background_filter": "Hybrid Clean 1 (FFmpeg)",
+  "mix_mode": "Off (Standard)",
+  "dehum": true,
+  "declick": false,
+  "soft_expander": false,
+  "denoise": true,
+  "denoise_level": "AI DPDFNet-HR (12 dB - Natural)",
+  "preview_duration": "15s",
+  "audio_codec": "AAC",
+  "audio_sample_rate": 48000,
+  "audio_bitrate": "192k",
+  "audio_settings_geometry": null
+}

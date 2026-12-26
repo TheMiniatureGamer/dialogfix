@@ -1,0 +1,59 @@
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Audio and temporary files
+temp_audio/
+*.wav
+*.mp3
+*.flac
+*.mp4
+*.mkv
+*.avi
+*.mov
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyInstaller / Build
+build/
+dist/
+*.spec
+
+# IDE / OS files
+.vscode/
+.idea/
+*.code-workspace
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# User configuration (contains local paths) - see config.example.json
+config.json
+
+# Experimental scripts (not part of the application)
+scratch/
+
+# Optional: Large model weights (can be auto-downloaded on first run)
+# Uncomment if using external model hosting
+# models/*.onnx
+
+# Models used only by scratch/ experiments
+models/mossformer2_se_48k_int8.onnx
+models/UVR-MDX-NET-Voc_FT.onnx
+models/zipenhancer.onnx
+models/Kim_Vocal_2.onnx
+models/melband_roformer_vocals.onnx
+
+# Source logo (the app uses the 21 KB PNG; the .jfif original stays local)
+gui/Logo.jfif
+
+# Local test/linter/tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.dsh-worktrees/
+.pi/

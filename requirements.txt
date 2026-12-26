@@ -1,0 +1,19 @@
+# GUI & logo image loading
+customtkinter>=5.2.0
+Pillow>=10.0.0
+
+# AI inference runtime (DirectML supports NVIDIA, AMD, and Intel GPUs on Windows;
+# NVIDIA CUDA users can replace onnxruntime-directml with onnxruntime-gpu>=1.16.0)
+onnxruntime-directml>=1.16.0
+sherpa-onnx>=1.10.0
+
+# Audio processing & DSP math
+numpy>=1.22.0
+scipy>=1.9.0
+soundfile>=0.12.1
+
+# Portable FFmpeg fallback when system FFmpeg is not on PATH
+imageio-ffmpeg>=0.4.9
+
+# Embedded preview player bindings (requires VLC 3.x installed on the system)
+python-vlc>=3.0.20

@@ -1,0 +1,38 @@
+[project]
+name = "dialogfix"
+version = "1.0.0"
+description = "AI-powered repair of badly mixed Polish movie audio: dialogue separation, levelling, ducking and loudness normalization."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "TheMiniatureGamer" }]
+keywords = ["audio", "restoration", "onnx", "ffmpeg", "mdx-net"]
+
+# The application is run as scripts (app_gui.py / app_cli.py), not installed
+# as a package. Dependencies live in requirements.txt.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# tests/manual holds interactive smoke scripts, not pytest cases
+norecursedirs = ["tests/manual", "venv", "temp_audio", "scratch", "models"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["venv", "temp_audio", "scratch", "models", ".dsh-worktrees"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes (undefined names, unused imports)
+    "I",   # isort
+]
+ignore = [
+    "E402",  # sys.path.insert(0, BASE_DIR) must run before local imports
+    "E501",  # line length handled by formatter
+]
+
+[tool.ruff.lint.per-file-ignores]
+"scratch/*" = ["E", "W", "F"]
+"tests/manual/*" = ["E", "W", "F"]
